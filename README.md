@@ -50,3 +50,74 @@ An easy way to get started with a Express server offering a REST API with Node.j
 - Delete a message with:
   - URL: http://localhost:3000/messages/1
   - Method: DELETE
+
+# UTS Container REST API - 122203007
+
+## Deskripsi
+
+Project ini merupakan REST API sederhana menggunakan Node.js dan Express yang dijalankan di dalam Docker Container.
+
+Endpoint yang tersedia:
+
+- GET /users
+- GET /messages
+- GET /session
+
+Aplikasi berjalan pada port 4000.
+
+---
+
+## Cara Build Container
+
+Pastikan Docker Desktop sudah berjalan.
+
+Masuk ke folder project:
+
+```bash
+cd uts-container-rest-api-122203007
+
+#Cara Menjalankan Container
+Jalankan container dengan perintah:
+docker run -d -p 4000:4000 --name uts-rest-api-container uts-rest-api
+Cek container yang sedang berjalan:
+docker ps
+Melihat log container:
+docker logs uts-rest-api-container
+Menghentikan container:
+docker stop uts-rest-api-container
+Menghapus container:
+docker rm uts-rest-api-container
+#Cara Mencoba Service REST API dari Dalam Container
+Masuk ke container:
+docker exec -it uts-rest-api-container sh
+Lalu lakukan request:
+curl http://localhost:4000/users
+atau
+curl http://localhost:4000/messages
+atau
+curl http://localhost:4000/session
+#Cara Mencoba Service REST API dari Luar Container
+Buka browser:
+http://localhost:4000/users
+atau
+http://localhost:4000/messages
+atau
+http://localhost:4000/session
+Bisa juga menggunakan Postman.
+Contoh:
+Method:
+GET
+URL:
+http://localhost:4000/users
+Output:
+[
+  {
+    "id": "1",
+    "username": "Robin Wieruch"
+  },
+  {
+    "id": "2",
+    "username": "Dave Davids"
+  }
+]
+
